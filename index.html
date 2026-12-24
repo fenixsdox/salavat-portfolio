@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#040922">
+<link rel="icon" type="image/svg+xml" href="media/m-icon.svg">
+<title>MUBARAKSHIN — портфолио</title>
+<meta name="description" content="Мои игры, монтаж вертикальных видео, 3D-карточки для маркетплейсов, замена предметов в кадре и разработка сайтов.">
+<script>history.scrollRestoration='manual'</script>
+
+<link rel="preload" href="media/unbounded.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script defer src="water.js"></script>
+<script defer src="avatar.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<div id="water" aria-hidden="true"><canvas></canvas></div>
+<div class="window glass" aria-hidden="true"></div>
+<header>
+<button class="mark" data-go="0" aria-label="Повторить приветствие" title="Повторить приветствие">
+<img src="media/m-glass.svg" width="64" height="48" alt="" fetchpriority="high">
+<span>portfolio</span></button>
+<nav class="glass" aria-label="Навигация"><span class="lens" aria-hidden="true"></span>
+<button data-go="0">Обо мне</button><button data-go="1">Работы</button><button data-go="2">Контакты</button>
+</nav>
+<button id="sound" class="glass" aria-label="Музыка" title="Музыка" aria-pressed="false"><i></i><i></i><i></i><i></i><i></i></button>
+</header>
+<div id="hero" aria-hidden="true"><img class="active" src="media/p2.webp" data-pose="p2" alt=""></div>
+<main>
+<section id="home">
+<div class="identity"><h1><span>MUBARAKSHIN</span></h1></div>
+<div class="bio">
+<h2>Привет! Меня зовут Салават.</h2>
+<p>Создаю игры, сайты и визуальный контент. Мне 22 года, и я люблю превращать необычные идеи в работающие проекты.</p>
+<button data-go="1" class="action glass">Давайте покажу, что я умею <svg viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></button>
+</div>
+<button class="down" data-go="1" aria-label="К работам"><svg viewBox="0 0 24 24"><path d="m4 8 8 8 8-8"/></svg></button>
+</section>
+<section id="projects">
+<div class="content">
+<h2>Мои работы</h2>
+<div class="list">
+<button class="glass" data-key="band" data-pose="p3">
+ <span class="art split" aria-hidden="true"><i data-film="band"></i><i data-film="bet"></i></span>
+ <span class="label">Игры</span>
+</button>
+<button class="glass" data-key="edit" data-pose="p2">
+ <span class="art" aria-hidden="true"><i data-film="edit"></i></span>
+ <span class="metric"><strong>240 000</strong> просмотров в TikTok за 12 дней</span>
+ <span class="label">Монтаж видео</span>
+</button>
+<button class="glass" data-key="card8" data-pose="p4">
+ <span class="art fan" aria-hidden="true"><i data-card="card10"></i><i data-card="card8"></i><i data-card="card9"></i></span>
+ <span class="label">Карточки товаров</span>
+</button>
+<button class="glass" data-key="cars" data-pose="p5">
+ <span class="art" aria-hidden="true"><i data-film="cars"></i></span>
+ <span class="label">Замена предметов на видео</span>
+</button>
+<button class="glass" data-key="maheev" data-pose="p1">
+ <span class="art" aria-hidden="true"><i data-film="maheev"></i></span>
+ <span class="label">Разработка сайтов</span>
+</button>
+</div></div>
+</section>
+<section id="contact">
+<div class="content">
+<h2>Контакты</h2>
+<p>Готов работать с вами! Напишите мне в Telegram, обсудим ваш проект.</p>
+<a class="glass telegram" href="https://t.me/astony89" target="_blank" rel="noopener"><img src="media/telegram.svg" alt="QR-код Telegram"><span><svg class="plane" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#269fdc"/><path fill="white" d="M10 23 36 13Q39 12 38 16L34 35Q33 38 30 36L21 29Q20 28 22 26L32 17 18 26Q17 27 15 26L10 25Q7 24 10 23"/></svg>@astony89</span><svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+</div>
+</section>
+</main>
+
+<dialog id="case" aria-labelledby="caseTitle"><button class="close" aria-label="Закрыть">×</button><article></article></dialog>
+<dialog id="zoom" aria-label="Просмотр анимации"><button class="close" aria-label="Закрыть просмотр">×</button><img alt=""></dialog>
+</body></html>

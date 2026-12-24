@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="48" viewBox="0 0 64 48">
+  <title>MUBARAKSHIN</title>
+  <defs>
+    <linearGradient id="glass" x1="0" y1="0" x2="0.35" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset=".47" stop-color="#e4f4ff"/>
+      <stop offset="1" stop-color="#80baff"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="0" y1=".9" x2=".95" y2="0">
+      <stop stop-color="#699fea"/>
+      <stop offset=".52" stop-color="#c1e3ff"/>
+      <stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#glass)" d="M1 44V10C1 1 11-2 17 5L32 25 47 5C53-2 63 1 63 10V44Q63 47 60 47H54Q51 47 51 44V20L37 39Q32 45 27 39L13 20V44Q13 47 10 47H4Q1 47 1 44Z"/>
+  <path fill="url(#fold)" d="M27 39 25 36.3 47 5C53-2 63 1 63 10V18Q58 10 51 20L37 39Q32 45 27 39Z"/>
+</svg>
