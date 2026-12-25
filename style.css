@@ -358,3 +358,38 @@ body:not([data-scene=projects]) #projects .content,body:not([data-scene=contact]
 
 #hero.live img{display:none} #hero canvas{position:absolute;inset:0;width:100%;height:100%}
 .bio h2{text-wrap:balance;font-size:min(3.43vw,5.8svh)}@media(max-width:760px) and (orientation:portrait){.bio h2{font-size:5.86vw}}
+.clip{overflow:hidden;background:#03102b;border:1px solid #b9dbff88;border-radius:20px;box-shadow:0 12px 32px #0005}
+.watch,.clip video{display:block;width:100%;cursor:zoom-in}
+.clip video{object-fit:cover}
+.clip b{display:flex;align-items:center;justify-content:space-between;padding:12px 6%;font-size:clamp(14px,1.3vw,19px);font-weight:550;letter-spacing:-.03em}
+.clip b:after{content:'+';font-size:20px;color:#90d9ff}
+.edits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2%;width:min(100%,84svh);margin-inline:auto}
+.edits video{aspect-ratio:9/16}
+.edits .clip:first-child{transform:rotate(-3deg) translateY(3%)}
+.edits .clip:last-child,.games .clip:nth-child(2){transform:rotate(3deg) translateY(3%)}
+.edits .clip:nth-child(2){z-index:1}
+.games video{aspect-ratio:1}
+#case[data-key=maheev] .clip{width:min(29svh,78vw);transform:rotate(-2deg)}
+#case[data-key=maheev] video{aspect-ratio:576/1100}
+.speaker{position:absolute;z-index:3;top:10px;right:10px;border-radius:50%;border:1px solid #ffffff85;background:#041329ce;backdrop-filter:blur(14px);width:42px;height:42px;display:grid;place-items:center;color:white;box-shadow:0 4px 12px #02061b45}
+.speaker[aria-pressed=true]{background:#e5f6ff;color:#09205c}
+.speaker[aria-pressed=false] .loud,.speaker[aria-pressed=true] .mute{display:none}
+#zoom .clip{border:0;background:transparent;box-shadow:none;width:fit-content;max-width:96vw;overflow:visible}
+#zoom .clip:hover{scale:1}
+#zoom .watch{cursor:zoom-out}
+#zoom video{cursor:zoom-out;width:auto;height:auto;max-height:80dvh;max-width:96vw;object-fit:contain;border-radius:16px}
+#zoom b{display:none}
+.compare video{width:200%;height:100%;max-width:none;object-fit:fill}
+.compare canvas{width:100%;height:100%}
+.compare .speaker{top:auto;bottom:10px;left:10px}
+@media(max-aspect-ratio:1/1){
+ .edits{display:flex;justify-content:start;align-items:start;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;width:100vw;margin-inline:calc(50% - 50vw);padding:10px 6vw 25px;scroll-padding-left:6vw;scrollbar-width:none}
+ .edits .clip{flex:0 0 min(57vw,26svh);scroll-snap-align:start}
+ .edits .clip:first-child,.edits .clip:last-child{transform:none}
+ .edits .clip b{font-size:clamp(13px,3.8vw,18px)}
+ .edits:after{content:'';flex:0 0 1px}
+ body.about:not(.away) #hero{left:60%;height:min(84svh,155vw);top:49svh;mask-image:linear-gradient(black 27svh,transparent 42svh)}
+ body[data-scene=projects] #hero{height:min(44svh,86vw);top:9svh;left:71%;mask-image:linear-gradient(black 40%,transparent 55%)}
+ body[data-scene=contact] #hero{height:min(53svh,100vw);top:10svh;left:65%;mask-image:linear-gradient(black 38%,transparent 56%)}
+}
+@media(max-aspect-ratio:1/1) and (max-height:710px){body.about:not(.away) #hero{top:54svh;height:71svh;mask-image:linear-gradient(black 21svh,transparent 36svh)}}
