@@ -155,7 +155,7 @@ window.createAvatar=async(host,reduced,buffer)=>{
  }
  const animated=['Head','BrowR','BrowL',...Object.keys(game)].map(k=>[bones[k],bones[k].quaternion.clone(),bones[k].position.clone()])
  function frame(now){
-  if((!dirty && now-last<31)||document.hidden||document.querySelector('#case')?.open||(!dirty&&reduced))return
+  if(host.closest('.off')||(!dirty && now-last<31)||document.hidden||document.querySelector('#case')?.open||(!dirty&&reduced))return
   const dt=Math.min(.13,(now-last)/1000);last=now;dirty=false
   if(!reduced){elapsed+=dt;age+=dt}
   const blend=reduced?1:1-Math.exp(-dt*9)

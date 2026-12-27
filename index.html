@@ -1,16 +1,563 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Салават Мубаракшин — портфолио</title>
-<link rel="icon" href="motion/M.svg">
-<meta name="theme-color" content="#101012">
-<meta name="description" content="Портфолио Салавата Мубаракшина. Игры, монтаж видео, карточки товаров, визуальные эффекты и сайты.">
-<link rel="preload" href="media/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="motion/site.css">
-<body data-page="home">
-<header><a class=brand href="#home"><img src="motion/M.svg" alt="">MUBARAKSHIN</a><nav><a href="#home">Главная</a><a href="#works">Работы</a><a href="#contact">Контакты</a></nav><a class=pill href="https://t.me/astony89">Связаться ↗</a></header>
-<main>
-<section id=home><div class=stage><video muted playsinline preload=auto poster="motion/01.webp" data-id="01" aria-label="Mubarakshin Portfolio"></video></div><div class=copy><p>Я Салават Мубаракшин. Создаю игры, видео и сайты.</p><div class=row><a href="#works" class="pill primary">Смотреть работы ↓</a><button class=again>↻ Повторить</button></div></div></section>
-<section id=works><h1 class=heading>Мои <span>работы</span></h1><div class=stage><video muted playsinline preload=none  data-id="02"></video><div class=targets></div></div><div class=row><a class="pill primary" id="playable" href="https://fenixsdox.github.io/fenixsdox-playable-ads/">Рекламные игры ↗</a><button class=again>↻ Повторить</button><a href="#contact">Контакты ↓</a></div></section>
-<section id=contact><h2 class=heading>Обсудим <span>проект?</span></h2><div class=stage><video muted playsinline preload=none  data-id="03"></video><div class=targets></div></div><div class=row><a class="pill primary" href="https://t.me/astony89">Telegram · @astony89 ↗</a><button id=qr class=pill>QR-код</button><button class=again>↻ Повторить</button></div></section>
-</main><footer>© Салават Мубаракшин<a href="#home">Наверх ↑</a></footer>
-<aside id="actor" aria-hidden="true"><img src="motion/hello.webp" alt=""></aside>
-<dialog id="case" aria-label="Проект"><div class=row><h2></h2><button aria-label="Закрыть">×</button></div><div class=media></div><p></p></dialog>
-<script src="motion/site.js" defer></script></body></html>
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>
+    Салават Мубаракшин — цифровые продукты, дизайн и видео
+  </title>
+  <link rel="icon" href="motion/M.svg" />
+  <meta name="theme-color" content="#101012" />
+  <meta
+    name="description"
+    content="Веб-проекты, UI/UX, видео и ИИ. Смотрите редизайн сайта «Махеевъ», концепцию Creator Engine и серию коротких роликов для TikTok."
+  />
+  <link rel="preload" href="media/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="motion/site.css?v=20" />
+  <link rel="canonical" href="https://fenixsdox.github.io/salavat-portfolio/" /><meta
+    property="og:url"
+    content="https://fenixsdox.github.io/salavat-portfolio/"
+  /><meta property="og:title" content="Салават Мубаракшин — портфолио" /><meta
+    property="og:image"
+    content="https://fenixsdox.github.io/salavat-portfolio/motion/01.webp"
+  /><meta property="og:locale" content="ru_RU" /><meta property="og:type" content="website" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "url": "https://fenixsdox.github.io/salavat-portfolio/", "name": "Портфолио Салавата Мубаракшина", "mainEntity": {"@type": "Person", "name": "Салават Мубаракшин", "jobTitle": "Наладчик технологических процессов", "sameAs": ["https://github.com/fenixsdox", "https://t.me/astony89"], "knowsAbout": ["UI/UX", "Веб-разработка", "Видеопроизводство", "Анимация"]}}</script>
+  <body data-page="home">
+    <a href="#main" class="skip">Перейти к содержанию</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#home"><img src="motion/M.svg" alt="" />MUBARAKSHIN</a>
+        <nav id="links">
+          <a href="#home">Главная</a><a href="#results">Достижения</a><a href="#works">Проекты</a
+          ><a href="#skills">Компетенции</a><a href="#about">Обо мне</a><a href="#lab">Creative Lab</a
+          ><a href="#contact">Контакты</a>
+        </nav>
+        <a class="top-link" href="https://t.me/astony89"
+          ><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M21 3 2 10.6q-1.6.7.1 1.4l5 1.6L18.6 6 9.5 15l-.3 5 3.2-3 5 3.8q1.2.8 1.5-.6L22 4q.2-1.4-1-1"
+            /></svg
+          >Telegram</a
+        >
+        <button id="menu" aria-label="Меню" aria-controls="links" aria-expanded="false">
+          <i></i><i></i>
+        </button>
+      </div>
+    </header>
+    <main id="main">
+      <section id="home">
+        <div class="wrap hero">
+          <div class="intro">
+            <p class="status"><i></i>Открыт к карьерным предложениям</p>
+            <p class="name">Салават Мубаракшин</p>
+            <h1>
+              Создаю цифровые<br />продукты.<br /><em>От идеи до<br />реализации.</em>
+            </h1>
+            <p class="desc">
+              Веб-проекты, дизайн интерфейсов, автоматизация, видеопроизводство и применение искусственного
+              интеллекта для решения бизнес-задач.
+            </p>
+            <div class="buttons">
+              <a class="pill primary" href="#works">Смотреть проекты <span>↓</span></a
+              ><a class="pill" href="Salavat-Mubarakshin.pdf" download
+                >Резюме
+                <svg
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  fill="none"
+                  stroke-width="1.8"
+                >
+                  <path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6" /></svg></a
+              ><a class="textlink" href="#contact"
+                >Связаться со мной
+                <svg
+                  aria-hidden="true"
+                  class="arrow"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                >
+                  <path d="M4 16 16 4M4 4h12v12" /></svg
+              ></a>
+            </div>
+          </div>
+          <div class="universe">
+            <canvas id="sky" aria-hidden="true"></canvas>
+            <div class="orbit o1"></div>
+            <div class="orbit o2"></div>
+            <div class="portrait">
+              <aside id="actor" aria-hidden="true"><img src="motion/hello.webp" alt="" /></aside>
+            </div>
+            <div class="orbit ring"></div>
+            <div class="sat code" aria-hidden="true">&lt;/&gt;</div>
+            <div class="sat play" aria-hidden="true">
+              <svg viewBox="0 0 60 60">
+                <path d="M15 12Q15 6 21 9L51 26Q57 30 51 34L21 51Q15 54 15 48Z" />
+              </svg>
+            </div>
+            <div class="sat cube" aria-hidden="true">
+              <svg
+                viewBox="0 0 60 60"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linejoin="round"
+              >
+                <path d="m30 4 24 13v26L30 56 6 43V17zM6 17l24 13 24-13M30 30v26" />
+              </svg>
+            </div>
+          </div>
+        </div>
+        <button id="guide" aria-label="Скрыть персонажа" title="Скрыть персонажа" aria-pressed="true">
+          <svg
+            viewBox="0 0 24 24"
+            width="19"
+            height="19"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+          >
+            <circle cx="12" cy="7" r="4" />
+            <path d="M4 21q0-7 8-7t8 7M3 3l18 18" />
+          </svg>
+        </button>
+      </section>
+      <section id="results" class="wrap section split">
+        <div>
+          <h2 class="kicker">Достижения</h2>
+          <strong class="metric">310 000</strong>
+          <h3>просмотров в TikTok за 15 дней</h3>
+          <p>
+            Тестировал три способа начать историю. В одном ролике зрителю выпадает задание, в другом дракон
+            учится считать, в третьем в квартире гаснет свет.
+          </p>
+          <a class="textlink" href="tiktok.html"
+            >Как я работал над роликами
+            <svg
+              aria-hidden="true"
+              class="arrow"
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <path d="M4 16 16 4M4 4h12v12" /></svg
+          ></a>
+        </div>
+        <div class="reels">
+          <button class="reel" data-show="night" aria-label="Смотреть ролик. Ночная история">
+            <img loading="lazy" src="work/night.webp" alt="" /><span
+              ><svg aria-hidden="true" width="17" height="17" fill="white" viewBox="0 0 16 16">
+                <path d="M3 1 15 8 3 15Z" /></svg
+            ></span></button
+          ><button class="reel" data-show="dinko" aria-label="Смотреть ролик. Дракон и счёты">
+            <img loading="lazy" src="work/dinko.webp" alt="" /><span
+              ><svg aria-hidden="true" width="17" height="17" fill="white" viewBox="0 0 16 16">
+                <path d="M3 1 15 8 3 15Z" /></svg
+            ></span></button
+          ><button class="reel" data-show="quest" aria-label="Смотреть ролик. Колесо времени">
+            <img loading="lazy" src="work/quest.webp" alt="" /><span
+              ><svg aria-hidden="true" width="17" height="17" fill="white" viewBox="0 0 16 16">
+                <path d="M3 1 15 8 3 15Z" /></svg
+            ></span>
+          </button>
+        </div>
+      </section>
+      <section id="works" class="wrap section">
+        <h2>Избранные <em>проекты</em></h2>
+        <a href="maheev.html" class="project flagship" data-pose="p1"
+          ><div class="ma-cover">
+            <img src="work/home1440.webp" loading="lazy" alt="Новая главная страница сайта Махеевъ" /><img
+              loading="lazy"
+              src="work/home390.webp"
+              alt="Мобильная версия"
+            />
+          </div>
+          <div class="legend">
+            <div>
+              <small>Веб-дизайн · Интерактивный прототип</small>
+              <h3>Махеевъ</h3>
+              <p>Редизайн корпоративного сайта и каталога продукции</p>
+            </div>
+            <b
+              ><svg
+                aria-hidden="true"
+                class="arrow"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <path d="M4 16 16 4M4 4h12v12" /></svg
+            ></b></div
+        ></a>
+        <div class="pair">
+          <a class="project" data-pose="p1" href="creator.html"
+            ><div class="engine" aria-hidden="true">
+              <div class="edtop">
+                <b>CREATOR<span>ENGINE</span></b
+                ><small>9 : 16</small>
+              </div>
+              <div class="edframe">
+                <img src="work/dinko.webp" alt="" loading="lazy" />
+                <div>
+                  <small>Сцена 02</small><strong>Озвучка</strong>
+                  <div class="wave">
+                    <i style="height: 12%"></i><i style="height: 49%"></i><i style="height: 86%"></i
+                    ><i style="height: 44%"></i><i style="height: 81%"></i><i style="height: 39%"></i
+                    ><i style="height: 76%"></i><i style="height: 34%"></i><i style="height: 71%"></i
+                    ><i style="height: 29%"></i><i style="height: 66%"></i><i style="height: 24%"></i
+                    ><i style="height: 61%"></i><i style="height: 19%"></i><i style="height: 56%"></i
+                    ><i style="height: 14%"></i><i style="height: 51%"></i><i style="height: 88%"></i
+                    ><i style="height: 46%"></i><i style="height: 83%"></i><i style="height: 41%"></i
+                    ><i style="height: 78%"></i><i style="height: 36%"></i><i style="height: 73%"></i
+                    ><i style="height: 31%"></i><i style="height: 68%"></i><i style="height: 26%"></i
+                    ><i style="height: 63%"></i><i style="height: 21%"></i><i style="height: 58%"></i
+                    ><i style="height: 16%"></i><i style="height: 53%"></i>
+                  </div>
+                </div>
+              </div>
+              <div class="track"><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="legend">
+              <div>
+                <small>Проектирование · Концепция</small>
+                <h3>Creator Engine</h3>
+                <p>Мобильная студия для создания вертикальных видео</p>
+              </div>
+              <b
+                ><svg
+                  aria-hidden="true"
+                  class="arrow"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                >
+                  <path d="M4 16 16 4M4 4h12v12" /></svg
+              ></b></div
+          ></a>
+          <a class="project" href="tiktok.html" data-pose="p2"
+            ><div class="tok">
+              <img loading="lazy" src="work/quest.webp" alt="Кадр из ролика Колесо времени" /><img
+                loading="lazy"
+                src="work/night.webp"
+                alt="Анимационная история"
+              />
+            </div>
+            <div class="legend">
+              <div>
+                <small>Видеопроизводство · Опубликовано</small>
+                <h3>TikTok</h3>
+                <p>Сценарии, монтаж и развитие аудитории</p>
+              </div>
+              <b
+                ><svg
+                  aria-hidden="true"
+                  class="arrow"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                >
+                  <path d="M4 16 16 4M4 4h12v12" /></svg
+              ></b></div
+          ></a>
+        </div>
+      </section>
+      <section id="skills" class="wrap section">
+        <h2>Компетенции</h2>
+        <div class="skills">
+          <a href="maheev.html"
+            ><h3>Веб-проекты и UI/UX</h3>
+            <span>Figma, Next.js, React, TypeScript</span
+            ><b
+              >Махеевъ
+              <svg
+                aria-hidden="true"
+                class="arrow"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <path d="M4 16 16 4M4 4h12v12" /></svg></b></a
+          ><a href="#cards"
+            ><h3>Дизайн и арт-дирекшн</h3>
+            <span>Photoshop, Illustrator, Figma</span
+            ><b
+              >Карточки товаров
+              <svg
+                aria-hidden="true"
+                class="arrow"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <path d="M4 16 16 4M4 4h12v12" /></svg></b></a
+          ><a href="creator.html"
+            ><h3>Искусственный интеллект и автоматизация</h3>
+            <span>ChatGPT, Claude, Codex</span
+            ><b
+              >Creator Engine
+              <svg
+                aria-hidden="true"
+                class="arrow"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <path d="M4 16 16 4M4 4h12v12" /></svg></b></a
+          ><a href="#video"
+            ><h3>Видеопроизводство и анимация</h3>
+            <span>Seedance, Midjourney, Nano Banana</span
+            ><b
+              >Видеомонтаж
+              <svg
+                aria-hidden="true"
+                class="arrow"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <path d="M4 16 16 4M4 4h12v12" /></svg></b></a
+          ><a href="maheev.html"
+            ><h3>Постановка технических задач и управление разработкой</h3>
+            <span>Техническое задание, GitHub, Playwright</span
+            ><b
+              >Махеевъ
+              <svg
+                aria-hidden="true"
+                class="arrow"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <path d="M4 16 16 4M4 4h12v12" /></svg></b></a
+          ><a href="tiktok.html"
+            ><h3>Контент и аналитика</h3>
+            <span>Сценарии, тестирование форматов, статистика TikTok</span
+            ><b
+              >TikTok
+              <svg
+                aria-hidden="true"
+                class="arrow"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <path d="M4 16 16 4M4 4h12v12" /></svg></b
+          ></a>
+        </div>
+      </section>
+      <section id="about" class="wrap section about">
+        <div>
+          <h2>Обо мне</h2>
+          <a class="pill" href="Salavat-Mubarakshin.pdf" download>Скачать резюме ↓</a>
+        </div>
+        <div>
+          <h3>Меня зовут Салават Мубаракшин.</h3>
+          <p>
+            Я работаю наладчиком технологических процессов и самостоятельно развиваюсь в сфере цифровых
+            технологий. Создаю веб-проекты, интерактивные интерфейсы, видеоконтент и решения с применением
+            искусственного интеллекта.
+          </p>
+          <p>
+            Производственный опыт сформировал во мне техническое мышление, ответственность и внимательность к
+            деталям. Стремлюсь развиваться в профессиональной команде и применять современные технологии для
+            решения практических задач бизнеса.
+          </p>
+          <p>Мне интересны роли на стыке продуктового дизайна, разработки и автоматизации.</p>
+        </div>
+      </section>
+      <section class="wrap section" id="lab">
+        <h2>Creative <em>Lab</em></h2>
+        <div class="filters" role="group" aria-label="Категории работ">
+          <button data-group="all" aria-pressed="true">Все</button
+          ><button data-group="game" aria-pressed="false">Игры</button
+          ><button data-group="video" aria-pressed="false">Видео</button
+          ><button data-group="design" aria-pressed="false">3D и дизайн</button
+          ><button data-group="ads" aria-pressed="false">Реклама</button>
+        </div>
+        <div class="labgrid">
+          <button id="playable" data-show="playable" data-pose="p3" data-cat="game ads">
+            <div><img loading="lazy" src="work/pad.webp" alt="" /></div>
+            <strong
+              >Playable Ads
+              <svg
+                aria-hidden="true"
+                class="arrow"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <path d="M4 16 16 4M4 4h12v12" /></svg></strong
+            ><span>Tank Rush и Silent Escape</span></button
+          ><button id="band" data-show="band" data-pose="p3" data-cat="game">
+            <div><img loading="lazy" src="work/band.webp" alt="" /></div>
+            <strong
+              >Band & Rent
+              <svg
+                aria-hidden="true"
+                class="arrow"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <path d="M4 16 16 4M4 4h12v12" /></svg></strong
+            ><span>Экономический симулятор</span></button
+          ><button id="bet" data-show="bet" data-pose="p3" data-cat="game">
+            <div><img loading="lazy" src="work/bet.webp" alt="" /></div>
+            <strong
+              >The Last Bet
+              <svg
+                aria-hidden="true"
+                class="arrow"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <path d="M4 16 16 4M4 4h12v12" /></svg></strong
+            ><span>Психологический хоррор</span></button
+          ><button id="video" data-show="video" data-pose="p2" data-cat="video">
+            <div><img loading="lazy" src="work/dinko.webp" alt="" /></div>
+            <strong
+              >Короткие истории
+              <svg
+                aria-hidden="true"
+                class="arrow"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <path d="M4 16 16 4M4 4h12v12" /></svg></strong
+            ><span>Монтаж вертикальных видео</span></button
+          ><button id="cards" data-show="cards" data-pose="p4" data-cat="design ads">
+            <div><img loading="lazy" src="media/card9.webp" alt="" /></div>
+            <strong
+              >Карточки товаров
+              <svg
+                aria-hidden="true"
+                class="arrow"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <path d="M4 16 16 4M4 4h12v12" /></svg></strong
+            ><span>3D для маркетплейсов</span></button
+          ><button id="swap" data-show="swap" data-pose="p5" data-cat="video">
+            <div><img loading="lazy" src="work/cars.webp" alt="" /></div>
+            <strong
+              >Замена автомобиля
+              <svg
+                aria-hidden="true"
+                class="arrow"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <path d="M4 16 16 4M4 4h12v12" /></svg></strong
+            ><span>До и после в одном кадре</span></button
+          ><button id="motion" data-show="motion" data-pose="p2" data-cat="design video">
+            <div><img loading="lazy" src="motion/01.webp" alt="" /></div>
+            <strong
+              >Моушн-дизайн
+              <svg
+                aria-hidden="true"
+                class="arrow"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <path d="M4 16 16 4M4 4h12v12" /></svg></strong
+            ><span>Заставка и анимация портфолио</span></button
+          ><button id="character" data-show="character" data-pose="p3" data-cat="design">
+            <div><img loading="lazy" src="media/p3.webp" alt="" /></div>
+            <strong
+              >3D-персонаж
+              <svg
+                aria-hidden="true"
+                class="arrow"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <path d="M4 16 16 4M4 4h12v12" /></svg></strong
+            ><span>Модель и интерактивные позы</span>
+          </button>
+        </div>
+      </section>
+      <section id="contact" class="wrap section">
+        <div class="contact-grid">
+          <div>
+            <p class="kicker">Контакты</p>
+            <h2>Давайте<br /><em>познакомимся.</em></h2>
+            <p>
+              Открыт к предложениям о работе. Напишите мне в Telegram, чтобы обсудить вакансию или проект.
+            </p>
+            <div class="buttons">
+              <a class="pill primary" href="https://t.me/astony89"
+                >@astony89
+                <svg
+                  aria-hidden="true"
+                  class="arrow"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                >
+                  <path d="M4 16 16 4M4 4h12v12" /></svg></a
+              ><button id="qr" class="pill">QR-код</button
+              ><a class="textlink" href="https://github.com/fenixsdox"
+                >GitHub
+                <svg
+                  aria-hidden="true"
+                  class="arrow"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                >
+                  <path d="M4 16 16 4M4 4h12v12" /></svg
+              ></a>
+            </div>
+            <a class="textlink cv" href="Salavat-Mubarakshin.pdf" download>Скачать резюме · PDF ↓</a>
+          </div>
+          <a href="https://t.me/astony89" aria-label="Связаться в Telegram"
+            ><video
+              poster="motion/03.webp"
+              class="film"
+              data-clip="03"
+              muted
+              playsinline
+              preload="none"
+            ></video
+          ></a>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap"><span>© Салават Мубаракшин</span><a href="#home">Наверх ↑</a></footer>
+    <dialog id="case" aria-labelledby="modalHeading">
+      <div class="row">
+        <h2 id="modalHeading"></h2>
+        <button aria-label="Закрыть">×</button>
+      </div>
+      <div class="media"></div>
+      <p></p>
+    </dialog>
+    <script src="motion/site.js?v=20" defer></script>
+  </body>
+</html>
