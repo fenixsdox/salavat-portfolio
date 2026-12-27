@@ -10,7 +10,37 @@
     content="Веб-проекты, UI/UX, видео и ИИ. Смотрите редизайн сайта «Махеевъ», концепцию Creator Engine и серию коротких роликов для TikTok."
   />
   <link rel="preload" href="media/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="motion/site.css?v=20" />
+  <link rel="preload" href="motion/hello.webp" as="image" />
+  <script>
+    // Start the reveal and the guide together, except on anchored links or history navigation.
+    if (
+      (!location.hash || location.hash === '#home') &&
+      performance.getEntriesByType('navigation')[0]?.type !== 'back_forward' &&
+      !matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      document.documentElement.classList.add('loading-intro')
+    }
+    try {
+      if (
+        localStorage.getItem('guide') !== 'off' &&
+        window.WebGL2RenderingContext &&
+        window.DecompressionStream
+      ) {
+        for (const [href, as] of [
+          ['motion/viewer.js?v=2', 'script'],
+          ['motion/character.bin', 'fetch'],
+        ]) {
+          const preload = document.createElement('link')
+          preload.rel = 'preload'
+          preload.as = as
+          preload.href = href
+          if (as === 'fetch') preload.crossOrigin = 'anonymous'
+          document.head.append(preload)
+        }
+      }
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="motion/site.css?v=21" />
   <link rel="canonical" href="https://fenixsdox.github.io/salavat-portfolio/" /><meta
     property="og:url"
     content="https://fenixsdox.github.io/salavat-portfolio/"
@@ -18,8 +48,81 @@
     property="og:image"
     content="https://fenixsdox.github.io/salavat-portfolio/motion/01.webp"
   /><meta property="og:locale" content="ru_RU" /><meta property="og:type" content="website" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "url": "https://fenixsdox.github.io/salavat-portfolio/", "name": "Портфолио Салавата Мубаракшина", "mainEntity": {"@type": "Person", "name": "Салават Мубаракшин", "jobTitle": "Наладчик технологических процессов", "sameAs": ["https://github.com/fenixsdox", "https://t.me/astony89"], "knowsAbout": ["UI/UX", "Веб-разработка", "Видеопроизводство", "Анимация"]}}</script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      "url": "https://fenixsdox.github.io/salavat-portfolio/",
+      "name": "Портфолио Салавата Мубаракшина",
+      "mainEntity": {
+        "@type": "Person",
+        "name": "Салават Мубаракшин",
+        "jobTitle": "Наладчик технологических процессов",
+        "sameAs": ["https://github.com/fenixsdox", "https://t.me/astony89"],
+        "knowsAbout": ["UI/UX", "Веб-разработка", "Видеопроизводство", "Анимация"]
+      }
+    }
+  </script>
   <body data-page="home">
+    <div id="splash" hidden>
+      <video
+        muted
+        playsinline
+        disablepictureinpicture
+        preload="none"
+        aria-label="Mubarakshin Portfolio"
+      ></video>
+      <button type="button">Пропустить <span aria-hidden="true">→</span></button>
+    </div>
+    <script>
+      ;(() => {
+        const root = document.documentElement,
+          splash = document.getElementById('splash')
+        if (!root.classList.contains('loading-intro')) {
+          splash.remove()
+          return
+        }
+        const clip = splash.querySelector('video')
+        const skip = splash.querySelector('button')
+        let closed = false
+        function reveal() {
+          if (closed) return
+          closed = true
+          root.classList.remove('loading-intro')
+          splash.classList.add('exit')
+          splash.inert = true
+          document.removeEventListener('keydown', onKey)
+          window.removeEventListener('pagehide', reveal)
+          window.dispatchEvent(new Event('portfolio-ready'))
+          setTimeout(() => {
+            clip.pause()
+            splash.remove()
+          }, 300)
+        }
+        function onKey(e) {
+          if (['Escape', 'Tab', 'Enter', ' '].includes(e.key)) reveal()
+        }
+        splash.hidden = false
+        skip.onclick = reveal
+        document.addEventListener('keydown', onKey)
+        window.addEventListener('pagehide', reveal)
+        // A late or stalled video should still resolve to the final wordmark.
+        setTimeout(() => {
+          if (!closed && clip.currentTime < 1.68) {
+            clip.style.transition = 'opacity .25s ease'
+            clip.style.opacity = '0'
+          }
+        }, 2100)
+        setTimeout(reveal, 2700)
+        clip.onended = () => setTimeout(reveal, 210)
+        clip.onplaying = () => clip.classList.add('running')
+        clip.onerror = () => clip.classList.remove('running')
+        clip.muted = true
+        clip.src = 'motion/splash.mp4'
+        clip.playbackRate = 1.1
+        clip.play().catch(() => {})
+      })()
+    </script>
     <a href="#main" class="skip">Перейти к содержанию</a>
     <header>
       <div class="wrap bar">
@@ -558,6 +661,6 @@
       <div class="media"></div>
       <p></p>
     </dialog>
-    <script src="motion/site.js?v=20" defer></script>
+    <script src="motion/site.js?v=21" defer></script>
   </body>
 </html>

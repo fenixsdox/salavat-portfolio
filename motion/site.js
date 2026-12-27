@@ -195,8 +195,17 @@ function initGuide() {
     if (avatar) avatar.pose(name)
     else fallback.src = name === 'wave' && !flat ? 'motion/hello.webp' : 'media/' + name + '.webp'
   }
+  const inIntro = () => document.documentElement.classList.contains('loading-intro')
+  window.addEventListener(
+    'portfolio-ready',
+    () => {
+      if (!active && !hidden) greet()
+    },
+    { once: true },
+  )
   function greet() {
     clearTimeout(timer)
+    if (inIntro()) return
     pose(reduced ? 'think' : 'wave')
     if (!reduced && (avatar || flat))
       timer = setTimeout(() => {
@@ -219,6 +228,11 @@ function initGuide() {
       }),
       ready,
     ])
+    // Fetch and decompress in parallel. Keep GPU startup off the intro's playback path.
+    if (inIntro()) {
+      await new Promise((resolve) => window.addEventListener('portfolio-ready', resolve, { once: true }))
+      await new Promise((resolve) => setTimeout(resolve, 300))
+    }
     avatar = await window.createAvatar(host, reduced, buf)
     if (active === 0) greet()
     else pose(wanted)
@@ -255,11 +269,20 @@ function initGuide() {
     visibility()
   }
   const sections = all('main>section')
+  const header = one('header')
   function move() {
     let idx = 0
-    sections.forEach((s, i) => {
-      if (s.getBoundingClientRect().top < innerHeight * 0.47) idx = i
-    })
+    // Keep the guide in the orbit while the portrait is on screen, even on tall viewports.
+    const top = header.getBoundingClientRect().bottom
+    const box = portrait.getBoundingClientRect()
+    if (box.top + box.height * 0.64 <= top) {
+      idx = 1
+      const line = top + Math.min(300, (innerHeight - top) * 0.36)
+      sections.forEach((s, i) => {
+        if (i > 1 && s.getBoundingClientRect().top <= line) idx = i
+      })
+      if (scrollY + innerHeight >= document.documentElement.scrollHeight - 3) idx = sections.length - 1
+    }
     if (active === idx) return
     active = idx
     const id = sections[idx].id
@@ -283,10 +306,12 @@ function initGuide() {
   visibility()
   addEventListener('scroll', move, { passive: true })
   addEventListener('resize', move)
+  addEventListener('pageshow', move)
+  new ResizeObserver(move).observe(hero)
   all('[data-pose]:not(#actor)').forEach((el) => {
     for (const ev of ['pointerenter', 'focus', 'pointerdown'])
       el.addEventListener(ev, () => {
-        if (!hidden && wanted !== el.dataset.pose) pose(el.dataset.pose)
+        if (active > 0 && !hidden && wanted !== el.dataset.pose) pose(el.dataset.pose)
       })
   })
   const sky = one('#sky'),

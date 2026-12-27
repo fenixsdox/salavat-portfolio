@@ -429,14 +429,14 @@ h1 {
 #actor.dock {
   position: fixed;
   top: auto;
-  bottom: 0;
-  right: -0.9vw;
+  bottom: calc(var(--guide-size) * -0.33);
+  right: calc(var(--guide-size) * -0.07);
   left: auto;
   translate: none;
-  height: min(17vw, 26vh);
+  height: var(--guide-size);
   z-index: 6;
   animation: rise 0.55s both;
-  mask-image: linear-gradient(black 85%, transparent);
+  mask-image: linear-gradient(black 52%, transparent 67%);
 }
 #guide {
   position: absolute;
@@ -1114,13 +1114,6 @@ details p {
   display: none;
 }
 @media (min-width: 1000px) {
-  body:not(.casepage) .section {
-    padding-right: 4vw;
-  }
-  #actor.dock {
-    height: min(14vw, 23vh);
-    right: -1.6vw;
-  }
   footer {
     padding-right: 6vw;
   }
@@ -1223,11 +1216,6 @@ details p {
   .labgrid {
     grid-template-columns: repeat(2, 1fr);
   }
-  #actor.dock {
-    height: min(13vw, 20vh);
-    right: 1px;
-    bottom: 48px;
-  }
 }
 @media (max-width: 760px) {
   .wrap {
@@ -1319,10 +1307,6 @@ details p {
     bottom: 8px;
     width: 37px;
     height: 37px;
-  }
-  #actor.dock {
-    height: min(21vw, 13svh);
-    bottom: 45px;
   }
   .section {
     padding: 60px 0;
@@ -1559,10 +1543,6 @@ body:has(dialog[open]) #actor.dock {
   #guide {
     bottom: 20px;
   }
-  #actor.dock {
-    height: min(18vw, 11vh);
-    right: -1vw;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .intro > *,
@@ -1580,4 +1560,110 @@ article p a {
 }
 .notes .minor {
   font-size: clamp(19px, 1.75vw, 32px);
+}
+
+/* The dock uses an upper-body crop to keep expressions and props legible. */
+:root {
+  --guide-size: min(26vw, 42svh);
+}
+@media (min-width: 761px) and (max-aspect-ratio: 3/4) {
+  :root {
+    --guide-size: 31vw;
+  }
+}
+@media (min-width: 761px) {
+  body:not(.casepage) .section {
+    padding-right: max(4vw, calc(var(--guide-size) * 0.59 - 4.5vw));
+  }
+  body:not(.casepage) footer {
+    padding-right: max(6vw, calc(var(--guide-size) * 0.59 - 4.5vw));
+  }
+}
+@media (max-width: 760px) {
+  :root {
+    --guide-size: min(44vw, 26svh);
+  }
+  #actor.dock {
+    bottom: calc(var(--guide-size) * -0.33 + 34px);
+  }
+  #guide.pinned {
+    right: 7px;
+    bottom: 7px;
+  }
+}
+#splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #0b0a10;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  touch-action: none;
+  transition: opacity 0.27s ease;
+}
+#splash::before {
+  content: '';
+  position: absolute;
+  width: min(130vw, 152vh);
+  aspect-ratio: 16/9;
+  background: url(01.webp) center / cover no-repeat;
+  mask-image: radial-gradient(ellipse, black 54%, transparent 73%);
+  animation: intro-fallback 0.65s 0.22s both ease-out;
+}
+#splash video {
+  position: absolute;
+  width: min(130vw, 152vh);
+  max-width: none;
+  aspect-ratio: 16/9;
+  opacity: 0;
+  mask-image: radial-gradient(ellipse, black 54%, transparent 73%);
+}
+#splash video.running {
+  opacity: 1;
+}
+#splash button {
+  position: absolute;
+  bottom: max(22px, env(safe-area-inset-bottom));
+  right: 5vw;
+  color: #ddd4fa;
+  font-size: 14px;
+  min-height: 44px;
+  padding: 0 12px;
+}
+#splash.exit {
+  opacity: 0;
+  pointer-events: none;
+}
+.loading-intro .intro > * {
+  animation-play-state: paused;
+}
+@keyframes intro-fallback {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@media (min-width: 761px) {
+  #results .metric {
+    font-size: min(6.6vw, 120px);
+    white-space: nowrap;
+  }
+}
+@media (max-width: 760px) {
+  #actor.dock {
+    filter: drop-shadow(0 3px 8px #0b0a10);
+  }
+  html {
+    scroll-padding-bottom: calc(var(--guide-size) * 0.67 + 40px);
+  }
+  body:not(.casepage) footer {
+    padding-bottom: calc(var(--guide-size) * 0.67 + 35px);
+    height: auto;
+    padding-top: 25px;
+  }
 }
