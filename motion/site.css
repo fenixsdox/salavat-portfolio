@@ -408,8 +408,8 @@ h1 {
 }
 #actor {
   position: absolute;
-  top: 9%;
-  height: 139%;
+  top: 7%;
+  height: 146%;
   aspect-ratio: 3/4;
   left: 50%;
   translate: -50% 0;
@@ -934,7 +934,7 @@ h1 {
 }
 .code {
   top: 15%;
-  left: 21%;
+  left: 18%;
 }
 .casehead {
   padding: 48px 0 64px;
@@ -1564,11 +1564,11 @@ article p a {
 
 /* The dock uses an upper-body crop to keep expressions and props legible. */
 :root {
-  --guide-size: min(26vw, 42svh);
+  --guide-size: min(29vw, 47svh);
 }
 @media (min-width: 761px) and (max-aspect-ratio: 3/4) {
   :root {
-    --guide-size: 31vw;
+    --guide-size: 34vw;
   }
 }
 @media (min-width: 761px) {
@@ -1581,7 +1581,7 @@ article p a {
 }
 @media (max-width: 760px) {
   :root {
-    --guide-size: min(44vw, 26svh);
+    --guide-size: min(49vw, 29svh);
   }
   #actor.dock {
     bottom: calc(var(--guide-size) * -0.33 + 34px);
@@ -1662,8 +1662,125 @@ article p a {
     scroll-padding-bottom: calc(var(--guide-size) * 0.67 + 40px);
   }
   body:not(.casepage) footer {
-    padding-bottom: calc(var(--guide-size) * 0.67 + 35px);
+    padding-right: calc(var(--guide-size) * .63);
+    flex-wrap: wrap;
+    padding-bottom: max(45px, env(safe-area-inset-bottom));
     height: auto;
     padding-top: 25px;
   }
 }
+
+/* Language selector */
+#language-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  gap: 7px;
+  min-height: 42px;
+  padding: 0 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+#language-switch svg { color: var(--a); }
+.bar { gap: 14px; }
+.bar nav { margin-inline: auto; }
+#language {
+  color: #faf8ff;
+  background: linear-gradient(165deg, #211c30f7, #100e18 72%);
+  border: 1px solid #d6befc42;
+  box-shadow: 0 25px 100px #04020991, inset 0 1px #ffffff12;
+  border-radius: 24px;
+  width: min(91%, 462px);
+  padding: clamp(24px, 5vw, 44px) clamp(20px, 4vw, 36px) clamp(22px, 4vw, 36px);
+  text-align: center;
+}
+#language::backdrop {
+  background: #07051085;
+  -webkit-backdrop-filter: blur(17px);
+  backdrop-filter: blur(17px);
+}
+#language > img { margin: 0 auto 24px; object-fit: contain; }
+#language-heading {
+  font: 610 clamp(16px, 4.65vw, 23px)/1.35 Unbounded, sans-serif;
+  letter-spacing: -.04em;
+}
+#language-heading:focus { outline: none; }
+#language-heading span { display: block; }
+#language-heading span + span {
+  margin-top: 6px;
+  font: 450 16px/1.35 Onest, sans-serif;
+  letter-spacing: 0;
+  color: #ccc2de;
+}
+.language-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 30px;
+}
+.language-options button {
+  font: 550 17px Onest, sans-serif;
+  padding: 16px 0;
+  border: 1px solid #c7a8ff55;
+  background: #c5abff12;
+  border-radius: 14px;
+}
+.language-options .current { border-color: var(--a); color: var(--a); }
+.language-options button:is(:hover, :focus-visible) {
+  background: var(--a);
+  border-color: var(--a);
+  color: #160f23;
+  transform: translateY(-2px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #language[open] { animation: language-in .32s ease-out both; }
+  @keyframes language-in {
+    from { opacity: 0; transform: translateY(10px) scale(.97); }
+    to { opacity: 1; transform: none; }
+  }
+}
+@media (max-width: 1280px) and (min-width: 1041px) {
+  .bar nav { font-size: 13px; gap: 12px; }
+}
+@media (max-width: 760px) {
+  .bar { gap: 4px; }
+  #language-switch { font-size: 13px; gap: 5px; }
+}
+@media (max-width: 455px), (min-width: 1041px) and (max-width: 1110px) {
+  .top-link { padding: 10px; font-size: 0; gap: 0; }
+}
+@media (max-width: 345px) {
+  .bar { width: 96%; }
+  #language-switch { padding: 0 2px; }
+}
+/* The original film has a Russian note baked into its right half. */
+.contact-note { display: none; }
+html:lang(en) .contact-grid > a {
+  position: relative;
+  container-type: inline-size;
+  background: #171425;
+  overflow: hidden;
+  border-radius: 12px;
+}
+html:lang(en) .contact-grid video {
+  mask-image: linear-gradient(to right, #000 45%, transparent 55%);
+}
+html:lang(en) .contact-note {
+  display: grid;
+  align-content: center;
+  gap: 1.7cqw;
+  position: absolute;
+  right: 4%;
+  top: 20%;
+  width: 42%;
+  height: 65%;
+  padding: 3cqw;
+  transform: rotate(5deg);
+  background: linear-gradient(120deg, #ffedf9, #d6dfff);
+  color: #180e33;
+  font-size: 3.4cqw;
+  line-height: 1.2;
+}
+.contact-note img { width: 6cqw; filter: brightness(.58); }
+.contact-note strong { font-size: 4.2cqw; }

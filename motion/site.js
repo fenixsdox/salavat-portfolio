@@ -32,7 +32,7 @@ const data = [
   ['Написать в Telegram', [9, 100, 289, 125]],
   ['Связаться с Салаватом в Telegram', [299, 70, 247, 201]],
 ]
-const d = document.querySelector('dialog'),
+const d = document.querySelector('#case'),
   media = d.querySelector('.media')
 function show([title, _, files, desc]) {
   d.querySelector('h2').textContent = title
@@ -40,11 +40,11 @@ function show([title, _, files, desc]) {
   media.innerHTML = files
     .map((f) =>
       f.startsWith('card')
-        ? '<img alt="Карточка товара" src="media/' + f + '.webp">'
+        ? '<img alt="' + (isEnglish() ? 'Product listing' : 'Карточка товара') + '" src="media/' + f + '.webp">'
         : f === 'qr'
           ? '<img alt="Telegram @astony89" src="motion/qr.png">'
           : f.startsWith('pose')
-            ? '<img alt="Поза персонажа" src="media/' + f.slice(4) + '.webp">'
+            ? '<img alt="' + (isEnglish() ? 'Character pose' : 'Поза персонажа') + '" src="media/' + f.slice(4) + '.webp">'
             : f.startsWith('clip')
               ? '<video controls muted autoplay loop playsinline src="motion/' +
                 f.slice(4) +
@@ -135,13 +135,29 @@ const works = {
     'Зритель крутит воображаемое колесо и узнаёт, в каких условиях проведёт неделю.',
   ],
 }
+const englishWorks = {
+  band: ['Band & Rent', 'Start on the factory floor in 1980 and work your way into politics by 2020. Take out loans, trade stocks, resell goods and deal with unexpected events along the way.'],
+  bet: ['The Last Bet', 'A psychological horror game about gambling addiction. Exhaustion, debt and family conflict gradually distort the main character’s perception of reality.'],
+  playable: ['Playable ads', 'Two playable browser demos. Defend your base for 40 seconds in <a href="https://fenixsdox.github.io/fenixsdox-playable-ads/#tank-rush">Tank Rush</a>. In <a href="https://fenixsdox.github.io/fenixsdox-playable-ads/#silent-escape">Silent Escape</a>, you have one minute to lead your crew past the traps.<br><br><a href="https://fenixsdox.github.io/fenixsdox-playable-ads/">Choose a game and play ↗</a>'],
+  video: ['Video editing', 'Three short stories for a vertical feed. Compare how the editing rhythm changes from one story to the next.'],
+  cards: ['Product listings', 'Product images for Ozon and Wildberries. I show each item in a home setting and highlight details that help shoppers make a decision.'],
+  swap: ['Replacing objects in video', 'I replaced a Lada Granta with a Mercedes in the same shot. Compare how the cars move and how the light reflects off the bodywork.'],
+  motion: ['Portfolio animation', 'The monogram appears first, then the project cards slide into a grid. Both clips come from an earlier version of my portfolio.'],
+  character: ['3D character', 'The character changes poses as you explore different projects. I used Blender and Three.js to bring skeletal animation, facial expressions and handheld props to the web.'],
+  night: ['A Night Story', 'The story opens with a single rule. Light and sound set the pace for the next scene.'],
+  dinko: ['The Dragon and the Abacus', 'The dragon’s reaction connects the abacus scene to a moment in history.'],
+  quest: ['The Wheel of Time', 'The viewer spins an imaginary wheel to discover the rules they’ll live by for a week.']
+}
+const isEnglish = () => document.documentElement.lang === 'en'
 all('[data-show]').forEach(
   (el) =>
     (el.onclick = () => {
-      show(works[el.dataset.show])
+      const key = el.dataset.show
+      const [title, description] = englishWorks[key]
+      show(isEnglish() ? [title, 0, works[key][2], description] : works[key])
       if (el.id === 'playable')
         media.innerHTML =
-          '<a href="https://fenixsdox.github.io/fenixsdox-playable-ads/#tank-rush"><img alt="Играть в Tank Rush" src="work/Tank-Rush.webp"></a><a href="https://fenixsdox.github.io/fenixsdox-playable-ads/#silent-escape"><img alt="Играть в Silent Escape" src="work/Silent-Escape.webp"></a>'
+          '<a href="https://fenixsdox.github.io/fenixsdox-playable-ads/#tank-rush"><img alt="' + (isEnglish() ? 'Play ' : 'Играть в ') + 'Tank Rush" src="work/Tank-Rush.webp"></a><a href="https://fenixsdox.github.io/fenixsdox-playable-ads/#silent-escape"><img alt="' + (isEnglish() ? 'Play ' : 'Играть в ') + 'Silent Escape" src="work/Silent-Escape.webp"></a>'
     }),
 )
 function filter(group) {
@@ -205,7 +221,7 @@ function initGuide() {
   )
   function greet() {
     clearTimeout(timer)
-    if (inIntro()) return
+    if (inIntro() || one('#language[open]')) return
     pose(reduced ? 'think' : 'wave')
     if (!reduced && (avatar || flat))
       timer = setTimeout(() => {
@@ -219,7 +235,7 @@ function initGuide() {
       lib.onload = res
       lib.onerror = rej
     })
-    lib.src = 'motion/viewer.js?v=2'
+    lib.src = 'motion/viewer.js?v=3'
     document.head.append(lib)
     const [buf] = await Promise.all([
       fetch('motion/character.bin').then((res) => {
@@ -248,7 +264,9 @@ function initGuide() {
   function visibility() {
     document.body.classList.toggle('off', hidden)
     guide.setAttribute('aria-pressed', !hidden)
-    guide.title = hidden ? 'Показать персонажа' : 'Скрыть персонажа'
+    guide.title = isEnglish()
+      ? (hidden ? 'Show character' : 'Hide character')
+      : (hidden ? 'Показать персонажа' : 'Скрыть персонажа')
     guide.setAttribute('aria-label', guide.title)
     if (!hidden && started && !active) greet()
     if (!hidden && !started) {
@@ -261,6 +279,10 @@ function initGuide() {
       )
     }
   }
+  window.addEventListener('portfolio-language', () => {
+    move()
+    visibility()
+  })
   guide.onclick = () => {
     hidden = !hidden
     try {

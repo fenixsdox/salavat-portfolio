@@ -120,10 +120,19 @@ window.createAvatar=async(host,reduced,buffer)=>{
   if(front){
    const canvas=document.createElement('canvas');canvas.width=768;canvas.height=432
    const ctx=canvas.getContext('2d'),grad=ctx.createLinearGradient(0,0,768,432)
-   grad.addColorStop(0,'#fe318d');grad.addColorStop(1,'#3714bd');ctx.fillStyle=grad;ctx.fillRect(0,0,768,432)
-   ctx.fillStyle='#ffffff20';ctx.beginPath();ctx.moveTo(0,20);ctx.lineTo(400,0);ctx.lineTo(740,430);ctx.fill()
-   ctx.fillStyle='white';ctx.textAlign='center';ctx.font='bold 72px sans-serif';ctx.fillText('МАРКЕТПЛЕЙСЫ',384,242)
+   grad.addColorStop(0,'#fe318d');grad.addColorStop(1,'#3714bd')
+   ctx.beginPath();ctx.moveTo(0,20);ctx.lineTo(400,0);ctx.lineTo(740,430)
+
    const map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace
+   function label(){
+    ctx.fillStyle=grad;ctx.fillRect(0,0,768,432)
+    ctx.fillStyle='#ffffff20';ctx.fill()
+    ctx.fillStyle='white';ctx.textAlign='center';ctx.font='bold 72px sans-serif'
+    ctx.fillText(document.documentElement.lang==='en'?'MARKETPLACES':'МАРКЕТПЛЕЙСЫ',384,242,730)
+    map.needsUpdate=true
+   }
+   label()
+   window.addEventListener('portfolio-language',()=>{label();dirty=true})
    piece(o,new T.PlaneGeometry(47,26),0,15,-12.1,new T.MeshBasicMaterial({map}))
   }else box(o,0,15,-13.95,6,1,.4,white)
  }
